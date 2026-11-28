@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventaire Lockwood</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#eef2f7;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#0078d4;
+}
+
+select{
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border-radius:10px;
+}
+
+#resultat{
+    margin-top:20px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.code{
+    font-size:40px;
+    font-weight:bold;
+    color:#0078d4;
+    margin-bottom:20px;
+}
+
+#barcode{
+    max-width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Inventaire Lockwood</h1>
+
+<select id="produit" onchange="afficher()">
+
+<option value="">Sélectionnez un article</option>
+
+<option value="DR120">DR120 - RENFORD FLUSH BOLT</option>
+<option value="DR140">DR140 - RENFORT MORTAISE</option>
+<option value="DR142">DR142 - RENFORT POWER TRANSFERT</option>
+<option value="DR170A">DR170A - VIS</option>
+<option value="DR210">DR210 - RENFORT 161</option>
+
+<option value="FR101">FR101 - TUBE ET VIS</option>
+<option value="FR114AB">FR114 A+B - CLIP À MENEAUX AMOVIBLE</option>
+<option value="FR120">FR120 - VIS TENSION</option>
+<option value="FR121">FR121 - BRAQUETTE OREILLE</option>
+<option value="FR150">FR150 - BOITE ASA</option>
+<option value="FR152">FR152 - BOITE A VERROU</option>
+<option value="FR154">FR154 - BOITE FLUSH BOLT</option>
+<option value="FR180">FR180 - CROCHET BETON</option>
+<option value="FR220B">FR220B - RUBER BUMPER</option>
+<option value="FR232W">FR232W - RENFORD CHARNIERE 5''</option>
+<option value="FR239">FR239 - RENFORD CHARNIERE</option>
+<option value="FR240">FR240 - BOITE BLOCK BÉTON</option>
+<option value="FR320">FR320 - PARCLOSE 10'</option>
+<option value="FR624-12">FR624-12 - BOITE A MORTIER ELECTRIQUE</option>
+<option value="FR624-7">FR624-7 - BOITE A MORTIER ELECTRIQUE</option>
+
+</select>
+
+<div id="resultat">
+
+<h2>Sélectionnez un article</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function afficher(){
+
+var code =
+document.getElementById("produit").value;
+
+if(code==""){
+document.getElementById("resultat").innerHTML =
+"<h2>Sélectionnez un article</h2>";
+return;
+}
+
+document.getElementById("resultat").innerHTML =
+
+'<div class="code">'+code+'</div>' +
+
+'<img id="barcode" src="Codes/' +
+code +
+'.gif" alt="'+code+'">';
+
+}
+
+</script>
+
+</body>
+</html>
